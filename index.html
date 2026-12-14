@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh — Motion Designer & Video Editor</title>
+<meta name="description" content="Harsh is a motion designer and video editor making high-quality, high-retention videos for YouTube creators and brands.">
+<meta property="og:title" content="Harsh — Motion Designer & Video Editor">
+<meta property="og:description" content="Gaming, talking-head and reaction edits for YouTube creators, plus motion design for brands.">
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4d2e'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tool="select">
+
+<a class="skip" href="#work">Skip to work</a>
+
+<!-- ===== Top bar: like an editing app's toolbar ===== -->
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Harsh, home">
+    <span class="brand-dot"></span>harsh<span class="brand-ext">.edit</span>
+  </a>
+  <div class="tools" role="toolbar" aria-label="Editing tools">
+    <button class="tool is-active" data-tool="select" title="Selection tool (V)" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z"/></svg><kbd>V</kbd>
+    </button>
+    <button class="tool" data-tool="razor" title="Razor tool (C): try it in the playground" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg><kbd>C</kbd>
+    </button>
+    <button class="tool" id="helpBtn" title="Keyboard shortcuts (?)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14M12 17.5v.5"/></svg><kbd>?</kbd>
+    </button>
+  </div>
+  <div class="tc" aria-hidden="true"><span class="rec"></span><span id="timecode">00:00:00:00</span></div>
+  <a class="btn btn-hire" href="#contact">Hire me</a>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO: program monitor ===== -->
+  <section class="hero" data-clip="Intro" data-color="var(--c1)">
+    <div class="monitor">
+      <div class="monitor-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow mono"><span class="live"></span> Available for new projects</p>
+      <h1 class="kinetic" aria-label="Hey, I'm Harsh.">
+        <span class="line">Hey, I'm</span>
+        <span class="line big" id="heroName">Harsh.</span>
+      </h1>
+      <p class="role">
+        <span class="role-static">Motion designer &amp; video editor for</span>
+        <span class="role-swap" aria-live="polite"><span id="roleWord">gaming creators</span></span>
+      </p>
+      <p class="lede">I love playing with design and making high-quality motion for brands, fast. Let's grow your audience and your earnings.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">▶ Watch my work</a>
+        <a class="btn btn-ghost" href="#playground">Try the razor tool ✂</a>
+      </div>
+      <div class="monitor-meta mono" aria-hidden="true">
+        <span>1920×1080</span><span>23.976 fps</span><span id="fpsLabel">Program: Portfolio_v26_FINAL_final.prproj</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Clients marquee ===== -->
+  <section class="clients" data-clip="Clients" data-color="var(--c2)" aria-labelledby="clientsTitle">
+    <h2 id="clientsTitle" class="mono label">I've edited for</h2>
+    <div class="marquee" aria-hidden="false">
+      <ul class="marquee-track">
+        <li>TanqR</li><li>imFiji</li><li>Rarran</li><li>WinterKloudz</li><li>David Paykin</li>
+        <li>Darius Jamal</li><li>Living in Luzerne County</li><li>ReactionHacks</li><li>Naysy</li><li>YaBoyRoshi</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Work ===== -->
+  <section id="work" class="work" data-clip="Work" data-color="var(--c3)" aria-labelledby="workTitle">
+    <div class="section-head">
+      <h2 id="workTitle">Selected <em>cuts</em></h2>
+      <p class="mono muted">Click any clip to play it. Nothing loads until you do, which keeps this page fast.</p>
+    </div>
+    <div class="bins" role="tablist" aria-label="Filter work">
+      <button class="bin is-active" role="tab" aria-selected="true" data-filter="all">📁 All</button>
+      <button class="bin" role="tab" aria-selected="false" data-filter="gaming">📁 Gaming</button>
+      <button class="bin" role="tab" aria-selected="false" data-filter="talking">📁 Finance &amp; talking head</button>
+      <button class="bin" role="tab" aria-selected="false" data-filter="reaction">📁 Reactions</button>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <!-- ===== Playground ===== -->
+  <section id="playground" class="playground" data-clip="Playground" data-color="var(--c4)" aria-labelledby="pgTitle">
+    <div class="section-head">
+      <h2 id="pgTitle">Try my <em>job</em> for 10 seconds</h2>
+      <p class="muted">Grab the razor (<kbd>C</kbd>) and click a clip to cut it. Switch to select (<kbd>V</kbd>), pick the boring piece and delete it (<kbd>Del</kbd>). Tighter cuts keep people watching.</p>
+    </div>
+    <div class="pg">
+      <div class="pg-preview" aria-live="polite">
+        <div class="pg-screen" id="pgScreen"><span id="pgScreenText">Raw footage · 0 cuts</span></div>
+        <div class="pg-stats mono">
+          <div><b id="pgCuts">0</b><span>cuts</span></div>
+          <div><b id="pgLen">60.0s</b><span>runtime</span></div>
+          <div><b id="pgRet">41%</b><span>est. retention*</span></div>
+        </div>
+      </div>
+      <div class="pg-timeline" id="pgTimeline" tabindex="0" aria-label="Playground timeline. Use C for razor, V for select, Delete to remove selected clip.">
+        <div class="pg-ruler mono" aria-hidden="true"></div>
+        <div class="pg-track" id="pgTrack"></div>
+        <div class="pg-razor-line" id="pgRazorLine" aria-hidden="true"></div>
+      </div>
+      <div class="pg-actions">
+        <div class="pg-btns">
+          <button class="btn btn-ghost sm" data-set-tool="razor">✂ Razor</button>
+          <button class="btn btn-ghost sm" data-set-tool="select">▸ Select</button>
+          <button class="btn btn-ghost sm" id="pgDelete">🗑 Delete selected</button>
+          <button class="btn btn-ghost sm" id="pgReset">↺ Reset</button>
+        </div>
+        <p class="mono muted tiny">*Just for fun, not real analytics. Real retention comes from story, pacing and sound design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section class="reviews" data-clip="Reviews" data-color="var(--c5)" aria-labelledby="revTitle">
+    <div class="section-head">
+      <h2 id="revTitle">What people are <em>saying</em></h2>
+      <p class="muted">Real comments from viewers and clients.</p>
+    </div>
+    <div class="comments" id="comments"></div>
+  </section>
+
+  <!-- ===== About / services ===== -->
+  <section class="about" data-clip="About" data-color="var(--c6)" aria-labelledby="aboutTitle">
+    <div class="about-card">
+      <figure class="portrait">
+<span class="sr-only">Portrait of Harsh</span>
+        <figcaption class="mono">Harsh · motion designer &amp; editor</figcaption>
+      </figure>
+      <div>
+        <h2 id="aboutTitle">Motion that <em>moves</em> numbers.</h2>
+        <p class="muted">I edit long-form YouTube videos and design motion graphics. I've worked on gaming (Roblox, Blox Fruits, Hearthstone), finance and real-estate explainers, and high-energy reaction channels. Whatever the video, the goal is the same: give people a reason to keep watching.</p>
+        <ul class="services">
+          <li><span class="svc-dot" style="--c:var(--c3)"></span><div><b>YouTube editing</b><small>Pacing, story beats, sound design, retention-first cuts</small></div></li>
+          <li><span class="svc-dot" style="--c:var(--c4)"></span><div><b>Motion design</b><small>Animated text, explainers, overlays and brand motion</small></div></li>
+          <li><span class="svc-dot" style="--c:var(--c5)"></span><div><b>Fast turnaround</b><small>Clear updates and on-time delivery. Ask my clients.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="contact" data-clip="Contact" data-color="var(--accent)" aria-labelledby="contactTitle">
+    <p class="mono label">Export ready</p>
+    <h2 id="contactTitle" class="contact-title">Let's make your<br><em>next video</em> hit.</h2>
+    <a class="mail" id="mailLink" href="mailto:harsh.videoeditor@gmail.com">harsh.videoeditor@gmail.com</a>
+    <ul class="socials" id="socials"></ul>
+    <footer class="foot mono muted">© <span id="yr"></span> Harsh · Hand-cut, no template. Built for speed.</footer>
+  </section>
+</main>
+
+<!-- ===== Fixed timeline (scroll scrubber) ===== -->
+<nav class="timeline" id="timeline" aria-label="Page timeline">
+  <div class="tl-labels mono" aria-hidden="true"><span>V1</span><span>A1</span></div>
+  <div class="tl-body" id="tlBody">
+    <div class="tl-track tl-v" id="tlClips"></div>
+    <div class="tl-track tl-a" aria-hidden="true"><svg id="wave" preserveAspectRatio="none"></svg></div>
+    <div class="tl-playhead" id="playhead" role="slider" tabindex="0" aria-label="Scroll position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+  <div class="tl-hint mono" aria-hidden="true"><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
+</nav>
+
+<!-- ===== Video modal ===== -->
+<dialog class="player" id="player" aria-label="Video player">
+  <div class="player-inner">
+    <div class="player-bar mono"><span id="playerTitle"></span><button id="playerClose" aria-label="Close video">✕</button></div>
+    <div class="player-frame" id="playerFrame"></div>
+  </div>
+</dialog>
+
+<!-- ===== Shortcuts ===== -->
+<dialog class="help" id="help" aria-label="Keyboard shortcuts">
+  <h3>Keyboard shortcuts</h3>
+  <dl class="mono">
+    <dt><kbd>J</kbd> / <kbd>L</kbd></dt><dd>Previous / next section</dd>
+    <dt><kbd>K</kbd></dt><dd>Play / pause auto-scroll</dd>
+    <dt><kbd>V</kbd></dt><dd>Selection tool</dd>
+    <dt><kbd>C</kbd></dt><dd>Razor tool (playground)</dd>
+    <dt><kbd>Del</kbd></dt><dd>Ripple-delete selected clip</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Close</dd>
+  </dl>
+  <button class="btn btn-ghost sm" id="helpClose">Got it</button>
+</dialog>
+
+<div class="cursor-razor" id="cursorRazor" aria-hidden="true">✂</div>
+<div class="toast mono" id="toast" role="status"></div>
+
+<link rel="stylesheet" href="portrait.css" media="print" onload="this.media='all'">
+<script src="app.js" defer></script>
+</body>
+</html>
